@@ -1,0 +1,40 @@
+{
+  "name": "ezcraft-x-3d",
+  "version": "1.0.0",
+  "description": "EzCraft X 3D - a voxel sandbox game",
+  "main": "main.js",
+  "author": "ItsRaphaelakosYT",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.itsraphaelakosyt.ezcraftx3d",
+    "productName": "EzCraft X 3D",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "main.js",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "devDependencies": {
+    "electron": "latest",
+    "electron-builder": "latest",
+    "png-to-ico": "^3.0.1",
+    "sharp": "^0.34.5"
+  }
+}
